@@ -22,7 +22,7 @@ This feature allows you to export a glTF model of a player character model with 
 
 `EverQuestDirectory` - just like for all other Extractor functions you'll need a local copy of the EQ Trilogy client
 
-`ServerDatabasePath` - if you want to be able to lookup equipment by name, you'll need to set this. See #setting-up-a-database-connection
+`ServerDatabasePath` - if you want to be able to lookup equipment by name, you'll need to set this. See [Setting Up a Database Connection](https://github.com/vermadas/LanternExtractor/wiki#setting-up-a-database-connection)
 
 `ExportAllAnimationFrames` - whether or not you want animations included in your model.
 
