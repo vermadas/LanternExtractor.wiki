@@ -2,6 +2,8 @@ The following are new options in the `settings.txt` that apply when exporting to
 
 `ServerDatabasePath` - Optional - only required for certain features. See [Setting Up a Database Connection](Setting-Up-a-Database-Connection) for more information
 
+`ExportZoneRegions` - This option will export meshes associated with the BSP Tree Nodes that have region metadata associated with them. Some types of region data include zone lines, water, and slippery. Metadata will be written to the `extras` property on associated meshes in the glTF JSON.
+
 `ExportZoneWithDoors` (Requires DB connection). Door objects will be placed in zones when exported. Locations are queried from the database. Some doors that automatically rotate, such as windmill blades and certain lights in Ak'anon, will include animation.
 
 `ExportZoneCharacterVariations` (Requires DB connection). By default, all characters in a zone's associated client files will be exported in the `Characters` folder with their base material settings. If you turn on this option, the database will be queried and the following will also be exported:
@@ -20,6 +22,8 @@ Player character models will be exported with the NPC name and ID in the filenam
 Because the handling of light rendering seems to vary depending on the renderer, I've left this intensity multiplier configurable vs. a boolean on or off. If importing into Blender, I've found the value 54.35 roughly translates EQ's radius values to Blender's Power (watts). 1.0 seems to work well for others.
 
 `ExportZoneObjectsWithSkeletalAnimations` - Some objects have skeletal animations. Normally they export static, but if you turn this on, they will have animations included. This has a HUGE caveat, however. Due to the way glTF is structured, a given armature and attached animations can only be associated with one mesh. Outdoor zones in Kunark and Velious have hundreds of trees with skeletal animations. If you export one of those zones with this option turned on, the exporter will take an extremely long time to process. The resulting output will be enormous to the point where they'll likely be unusable. There are some indoor zones that have a few objects with skeletal animations, but otherwise, it's best just to leave this at `false`.
+
+`ExportZoneScale` - The scalar applied to zones exported to glTF to convert EQ units to glTF units, which are typically interpreted as meters. The default 0.2 gives what I consider a close approximation of real world scale.
 
 `SeparateTwoFacedTriangles` - Some EQ meshes have a pattern where three vertices are shared by two triangles with different winding orders. The glTF format itself is fine with this and it usually displays as expected with most renderers. However, Blender has a limitation where three vertices can only have one face. If you try to import a glTF mesh into Blender that has two faced triangles, one face will be discarded, and your mesh will have holes. With this option turned on, a second set of vertices that have duplicate positions but inverse normals will be created for any triangles found sharing vertices with another, so that both faces are preserved. If you plan on importing into Blender, it's recommended to set this to `true`.
 
