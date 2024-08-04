@@ -1,6 +1,6 @@
 The folder containing Blender scripts can be found [here](https://github.com/vermadas/LanternExtractor/tree/master/LanternExtractor/Blender%20scripts)
 
-These scripts are meant to be run after importing your zone glTF into Blender. If you're unfamiliar with running scripts in Blender, see [here](https://docs.blender.org/api/current/info_quickstart.html#running-scripts)
+These scripts are meant to be run after importing your zone glTF into Blender. If you're unfamiliar with running scripts in Blender, see [here](https://docs.blender.org/api/current/info_quickstart.html#running-scripts) These have been tested and verified working on Blender versions 3.2, 3.5, 4.0, and 4.2.
 
 ### eq_animate_textures.py
 
@@ -18,7 +18,7 @@ This script will query the database for all NPCs that spawn in a given zone and 
 This script can take a long time to run, and Blender will be unresponsive while it executes. I recommend you open the System Console in Blender (Window -> Toggle System Console) before running the script.
 
 **Prerequisites:** Exported zone in glTF format with LanternExtractor with `ExportZoneCharacterVariations` setting set to `true`, then imported zone model into Blender.  
-**Configuration required:** Enter the shortname of the zone you imported into `zone_name`. Set the paths for `lantern_export_folder`, `race_data_csv_location`, and `db_location`. If you updated the LanternExtractor setting `ExportGltfInGlbFormat` to `true`, make sure the `model_extension` is set to `"glb"`. Do not adjust the `zone_scalar` from the default 0.2 - it must match the LanternExtractor hardcoded scale factor for things to line up correctly.
+**Configuration required:** Enter the shortname of the zone you imported into `zone_name`. Set the paths for `lantern_export_folder`, `race_data_csv_location`, and `db_location`. If you updated the LanternExtractor setting `ExportGltfInGlbFormat` to `true`, make sure the `model_extension` is set to `"glb"`. Adjust the `zone_scalar` from the default 0.2 to match the ExportZoneScale if it was modified in the LanternExtractor settings.
 
 ### eq_vertex_color_shader_edit.py
 
